@@ -24,10 +24,10 @@ export default function Home() {
               Shop Now <ArrowRight className="h-4 w-4" />
             </Link>
             <Link
-              href="/brands"
+              href="/shop"
               className="inline-flex items-center gap-2 rounded-full border border-white/20 px-6 py-3 text-sm font-bold text-white hover:border-white/40"
             >
-              Explore Brands
+              Explore Flavors
             </Link>
           </div>
           <div className="grid grid-cols-3 gap-4 text-sm text-gray-400">
