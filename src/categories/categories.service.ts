@@ -6,7 +6,10 @@ import { UpdateCategoryDto } from './dto/update-category.dto';
 
 @Injectable()
 export class CategoriesService {
-  constructor(private prisma: PrismaService, private cache: CacheService) {}
+  constructor(
+    private prisma: PrismaService,
+    private cache: CacheService,
+  ) {}
 
   async findAll(): Promise<Category[]> {
     const cacheKey = 'categories:all';
@@ -14,7 +17,9 @@ export class CategoriesService {
     if (cached) {
       return cached;
     }
-    const categories = await this.prisma.category.findMany({ orderBy: { name: 'asc' } });
+    const categories = await this.prisma.category.findMany({
+      orderBy: { name: 'asc' },
+    });
     await this.cache.set(cacheKey, categories, 300);
     return categories;
   }

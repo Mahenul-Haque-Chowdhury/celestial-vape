@@ -7,7 +7,10 @@ import { JwtService } from '@nestjs/jwt';
 
 @Controller('v1/auth')
 export class AuthController {
-  constructor(private authService: AuthService, private jwtService: JwtService) {}
+  constructor(
+    private authService: AuthService,
+    private jwtService: JwtService,
+  ) {}
 
   @Post('register')
   register(@Body() dto: RegisterDto) {

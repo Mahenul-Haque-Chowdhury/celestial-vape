@@ -1,4 +1,13 @@
-import { ArrayNotEmpty, IsArray, IsInt, IsNumber, IsOptional, IsString, IsUrl, Min } from 'class-validator';
+import {
+  ArrayNotEmpty,
+  IsArray,
+  IsInt,
+  IsNumber,
+  IsOptional,
+  IsString,
+  IsUrl,
+  Min,
+} from 'class-validator';
 
 export class CreateProductDto {
   @IsString()

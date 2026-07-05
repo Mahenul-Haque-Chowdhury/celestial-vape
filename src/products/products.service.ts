@@ -7,7 +7,10 @@ import { UpdateProductDto } from './dto/update-product.dto';
 
 @Injectable()
 export class ProductsService {
-  constructor(private prisma: PrismaService, private cache: CacheService) {}
+  constructor(
+    private prisma: PrismaService,
+    private cache: CacheService,
+  ) {}
 
   private buildCacheKey(params: {
     skip?: number;
@@ -39,7 +42,7 @@ export class ProductsService {
       cursor,
       where,
       orderBy,
-      include: { category: true }
+      include: { category: true },
     });
     if (!cursor) {
       await this.cache.set(cacheKey, results, 60);
@@ -54,11 +57,10 @@ export class ProductsService {
   async findOne(slug: string): Promise<Product | null> {
     return this.prisma.product.findUnique({
       where: { slug },
-      include: { category: true }
+      include: { category: true },
     });
   }
 
-  // Adding minimal Create/Update for future Admin Dashboard
   async create(data: CreateProductDto): Promise<Product> {
     const created = await this.prisma.product.create({
       data: {

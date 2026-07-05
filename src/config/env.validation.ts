@@ -19,7 +19,9 @@ export function validateEnv(config: Environment) {
   }
 
   if (missing.length) {
-    throw new Error(`Missing required environment variables: ${missing.join(', ')}`);
+    throw new Error(
+      `Missing required environment variables: ${missing.join(', ')}`,
+    );
   }
 
   return config;

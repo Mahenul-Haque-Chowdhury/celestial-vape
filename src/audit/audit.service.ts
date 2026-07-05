@@ -5,7 +5,13 @@ import { PrismaService } from '../prisma/prisma.service';
 export class AuditService {
   constructor(private prisma: PrismaService) {}
 
-  async log(adminId: string, action: string, entity: string, entityId?: string, metadata?: Record<string, string>) {
+  async log(
+    adminId: string,
+    action: string,
+    entity: string,
+    entityId?: string,
+    metadata?: Record<string, string>,
+  ) {
     return this.prisma.auditLog.create({
       data: {
         adminId,

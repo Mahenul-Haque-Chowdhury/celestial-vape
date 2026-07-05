@@ -1,4 +1,17 @@
-import { Controller, Get, Param, Query, Post, Body, UseGuards, Patch, Req, NotFoundException, Delete, Res } from '@nestjs/common';
+import {
+  Controller,
+  Get,
+  Param,
+  Query,
+  Post,
+  Body,
+  UseGuards,
+  Patch,
+  Req,
+  NotFoundException,
+  Delete,
+  Res,
+} from '@nestjs/common';
 import type { Response } from 'express';
 import { ProductsService } from './products.service';
 import { Product, Prisma } from '@prisma/client';
@@ -40,10 +53,10 @@ export class ProductsController {
     const where = Object.keys(whereParams).length ? whereParams : undefined;
     const [products, total] = await Promise.all([
       this.productsService.findAll({
-      skip: skip ? Number(skip) : undefined,
-      take: take ? Number(take) : undefined,
-      where,
-      orderBy,
+        skip: skip ? Number(skip) : undefined,
+        take: take ? Number(take) : undefined,
+        where,
+        orderBy,
       }),
       this.productsService.count(where),
     ]);
@@ -56,7 +69,9 @@ export class ProductsController {
   @Get('admin/low-stock/list')
   @UseGuards(JwtAuthGuard, RolesGuard)
   @Roles('ADMIN')
-  async getLowStock(@Query('threshold') threshold?: string): Promise<Product[]> {
+  async getLowStock(
+    @Query('threshold') threshold?: string,
+  ): Promise<Product[]> {
     return this.productsService.findLowStock(
       threshold ? Number(threshold) : undefined,
     );
@@ -71,7 +86,6 @@ export class ProductsController {
     return product;
   }
 
-  // NOTE: This will eventually be locked behind Admin JWT Guards!
   @Post('admin')
   @UseGuards(JwtAuthGuard, RolesGuard)
   @Roles('ADMIN')

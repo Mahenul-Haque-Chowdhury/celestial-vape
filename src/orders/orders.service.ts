@@ -30,7 +30,9 @@ export class OrdersService {
       const orderItems = products.map((product) => {
         const quantity = quantitiesByProductId[product.id];
         if (product.stock < quantity) {
-          throw new BadRequestException(`Insufficient stock for ${product.name}`);
+          throw new BadRequestException(
+            `Insufficient stock for ${product.name}`,
+          );
         }
         total += product.price * quantity;
         return {

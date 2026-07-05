@@ -5,7 +5,9 @@ import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
 export class UsersController {
   @UseGuards(JwtAuthGuard)
   @Get('me')
-  getProfile(@Req() req: { user: { id: string; email: string; role: string } }) {
+  getProfile(
+    @Req() req: { user: { id: string; email: string; role: string } },
+  ) {
     return req.user;
   }
 }
