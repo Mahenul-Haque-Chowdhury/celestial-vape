@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { useCartStore } from '@/store/useCartStore';
+import { useCartStore, selectTotalPrice } from '@/store/useCartStore';
 import { useAuthStore } from '@/store/useAuthStore';
 import { apiJson } from '@/lib/api';
 import Link from 'next/link';
@@ -9,7 +9,7 @@ import { getValidAccessToken } from '@/lib/session';
 
 export function CheckoutSummary() {
   const items = useCartStore((state) => state.items);
-  const totalPrice = useCartStore((state) => state.totalPrice);
+  const totalPrice = useCartStore(selectTotalPrice);
   const clearCart = useCartStore((state) => state.clearCart);
   const accessToken = useAuthStore((state) => state.accessToken);
   const [message, setMessage] = useState<string | null>(null);

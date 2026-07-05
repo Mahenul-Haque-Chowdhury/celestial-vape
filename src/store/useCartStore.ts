@@ -15,13 +15,11 @@ interface CartState {
   removeItem: (id: string) => void;
   updateQuantity: (id: string, quantity: number) => void;
   clearCart: () => void;
-  get totalItems(): number;
-  get totalPrice(): number;
 }
 
 export const useCartStore = create<CartState>()(
   persist(
-    (set, get) => ({
+    (set) => ({
       items: [],
       addItem: (item) => {
         set((state) => {
@@ -47,15 +45,15 @@ export const useCartStore = create<CartState>()(
         }));
       },
       clearCart: () => set({ items: [] }),
-      get totalItems() {
-        return get().items.reduce((total, item) => total + item.quantity, 0);
-      },
-      get totalPrice() {
-        return get().items.reduce((total, item) => total + item.price * item.quantity, 0);
-      },
     }),
     {
       name: 'celestial-vape-cart',
     }
   )
 );
+
+export const selectTotalItems = (state: CartState) =>
+  state.items.reduce((total, item) => total + item.quantity, 0);
+
+export const selectTotalPrice = (state: CartState) =>
+  state.items.reduce((total, item) => total + item.price * item.quantity, 0);

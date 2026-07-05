@@ -1,11 +1,11 @@
 'use client';
 
-import { useCartStore } from '@/store/useCartStore';
+import { useCartStore, selectTotalPrice } from '@/store/useCartStore';
 import Link from 'next/link';
 
 export function CartClient() {
   const items = useCartStore((state) => state.items);
-  const totalPrice = useCartStore((state) => state.totalPrice);
+  const totalPrice = useCartStore(selectTotalPrice);
   const updateQuantity = useCartStore((state) => state.updateQuantity);
   const removeItem = useCartStore((state) => state.removeItem);
 
